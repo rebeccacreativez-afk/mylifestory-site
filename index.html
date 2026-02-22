@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyLifeStory.org — Stories That Remember Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FAF8F5;
+            --warm-white: #FFFEFB;
+            --ink: #1a1a18;
+            --ink-light: #3d3d38;
+            --ink-faded: #6b6b63;
+            --sage: #7d8c7a;
+            --sage-light: #a8b5a5;
+            --gold: #c4a574;
+            --gold-muted: #d4c4a8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 18px;
+        }
+
+        body {
+            font-family: 'Instrument Sans', -apple-system, sans-serif;
+            background-color: var(--cream);
+            color: var(--ink);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        .serif {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+        }
+
+        /* Layout */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .container-wide {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, var(--cream) 0%, transparent 100%);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .nav-contact {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--ink-faded);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--ink-faded);
+            transition: all 0.3s ease;
+        }
+
+        .nav-contact:hover {
+            background: var(--ink);
+            color: var(--cream);
+            border-color: var(--ink);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: var(--warm-white);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(200, 190, 170, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(180, 175, 165, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-tagline {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.15;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeUp 1.2s ease forwards;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--ink-light);
+            max-width: 550px;
+            margin: 0 auto 3rem;
+            opacity: 0;
+            animation: fadeUp 1.2s ease 0.3s forwards;
+        }
+
+        .hero-scroll {
+            opacity: 0;
+            animation: fadeUp 1.2s ease 0.6s forwards;
+        }
+
+        .scroll-indicator {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--ink-faded);
+            text-decoration: none;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .scroll-indicator:hover {
+            color: var(--ink);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: var(--ink-faded);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--ink);
+            animation: scrollPulse 2s ease infinite;
+        }
+
+        /* The Truth Section */
+        .truth {
+            background: var(--cream);
+            padding: 8rem 2rem;
+        }
+
+        .truth-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+
+        .truth-statement {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            line-height: 1.5;
+            color: var(--ink);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .truth-statement.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .truth-statement em {
+            font-style: italic;
+            color: var(--sage);
+        }
+
+        .truth-aside {
+            font-size: 0.95rem;
+            color: var(--ink-faded);
+            border-left: 2px solid var(--gold-muted);
+            padding-left: 1.5rem;
+            max-width: 600px;
+        }
+
+        /* The Window Section */
+        .window {
+            background: var(--ink);
+            color: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .window::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 30% 70%, rgba(125, 140, 122, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 30%, rgba(196, 165, 116, 0.05) 0%, transparent 50%);
+        }
+
+        .window-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .window-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .window-insight {
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+        }
+
+        .window-emphasis {
+            display: block;
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            margin-top: 2rem;
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        /* The Work Section */
+        .work {
+            background: var(--warm-white);
+            padding: 8rem 2rem;
+        }
+
+        .work-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .work-title {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .work-subtitle {
+            font-size: 1rem;
+            color: var(--ink-faded);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .work-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .work-step {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .work-step.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--gold-muted);
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .step-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: var(--ink);
+        }
+
+        .step-desc {
+            font-size: 0.9rem;
+            color: var(--ink-light);
+            line-height: 1.6;
+        }
+
+        /* The People Section */
+        .people {
+            background: var(--cream);
+            padding: 8rem 2rem;
+        }
+
+        .people-intro {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .people-intro-line {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--sage);
+        }
+
+        .person {
+            max-width: 800px;
+            margin: 0 auto 5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .person.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .person:last-child {
+            margin-bottom: 0;
+        }
+
+        .person-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .person-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gold-muted);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .person-photo svg {
+            width: 36px;
+            height: 36px;
+            opacity: 0.4;
+        }
+
+        .person-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .person-name {
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: var(--ink);
+            line-height: 1.3;
+        }
+
+        .person-role {
+            font-size: 0.8rem;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 0.15rem;
+        }
+
+        .person-bio p {
+            font-size: 1rem;
+            color: var(--ink-light);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .person-bio p:last-child {
+            margin-bottom: 0;
+        }
+
+        .person-divider {
+            width: 40px;
+            height: 1px;
+            background: var(--gold-muted);
+            margin: 0 auto 5rem;
+        }
+
+        @media (max-width: 768px) {
+            .person-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* The Vision Section */
+        .vision {
+            background: var(--cream);
+            padding: 8rem 2rem;
+        }
+
+        .vision-quote {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            line-height: 1.4;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .vision-quote::before {
+            content: '\201C';
+            display: block;
+            font-size: 5rem;
+            color: var(--gold-muted);
+            line-height: 0.5;
+            margin-bottom: 1rem;
+        }
+
+        .vision-attribution {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: var(--ink-faded);
+            letter-spacing: 0.1em;
+        }
+
+        /* The Invitation Section */
+        .invitation {
+            background: linear-gradient(135deg, var(--ink) 0%, #2a2a26 100%);
+            color: var(--cream);
+            text-align: center;
+            min-height: auto;
+            padding: 8rem 2rem;
+        }
+
+        .invitation-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .invitation-text {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            opacity: 0.85;
+            line-height: 1.8;
+        }
+
+        .invitation-cta {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .invitation-cta:hover {
+            background: var(--gold);
+            color: var(--ink);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--ink);
+            color: var(--ink-faded);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .footer-info {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .footer-info a {
+            color: var(--sage-light);
+            text-decoration: none;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scrollPulse {
+            0% { top: -100%; }
+            50% { top: 100%; }
+            100% { top: 100%; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            html {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 5rem 1.5rem;
+            }
+
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .work-steps {
+                gap: 2.5rem;
+            }
+        }
+
+        /* Scroll reveal utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#" class="logo">MyLifeStory</a>
+        <a href="mailto:james@mylifestory.org" class="nav-contact">Connect</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-tagline serif">Stories that<br>remember us</h1>
+            <p class="hero-subtitle">We preserve the life stories of people with Alzheimer's and dementia. Before the window closes.</p>
+            <div class="hero-scroll">
+                <a href="#truth" class="scroll-indicator">
+                    <span>Discover</span>
+                    <div class="scroll-line"></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="truth" id="truth">
+        <div class="container">
+            <div class="truth-content">
+                <p class="truth-statement serif reveal">
+                    People are disappearing twice.<br><br>
+                    First, Alzheimer's erases them from themselves. Their sense of who they were. Their connection to their own history.<br><br>
+                    Then, when they die, they disappear from everyone else too. The stories they carried, the wisdom, the texture of a life lived... <em>gone with them.</em>
+                </p>
+                <p class="truth-aside reveal">
+                    By 2050, 14 million Americans will live with Alzheimer's. Over 150 million worldwide. Each one carries hard-won wisdom about love, loss, resilience, and how to endure. Knowledge that younger generations will need. Most of it will vanish unshared.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="window">
+        <div class="container window-content">
+            <h2 class="window-title serif reveal">But there is a window.</h2>
+            <p class="window-insight serif reveal">
+                The disease takes recent memory first. But the oldest stories, childhood, first loves, the moments that made someone who they are...
+                <span class="window-emphasis">those last longest.</span>
+            </p>
+        </div>
+    </section>
+
+    <section class="work">
+        <div class="container-wide">
+            <div class="work-header">
+                <h2 class="work-title serif">What We Do</h2>
+                <p class="work-subtitle">We connect English literature students with people who still have stories to tell. The elders share the wisdom that carried them through life's hardest passages. The students learn to listen, to write, and to carry that wisdom forward into whatever comes next.</p>
+            </div>
+            <div class="work-steps">
+                <div class="work-step">
+                    <div class="step-number">01</div>
+                    <h3 class="step-title">Train</h3>
+                    <p class="step-desc">We teach English literature students to interview people with memory loss, and to listen for the stories that still live.</p>
+                </div>
+                <div class="work-step">
+                    <div class="step-number">02</div>
+                    <h3 class="step-title">Listen</h3>
+                    <p class="step-desc">One student, one elder. Weekly sessions over months. Not an interview. A relationship. An exchange of wisdom.</p>
+                </div>
+                <div class="work-step">
+                    <div class="step-number">03</div>
+                    <h3 class="step-title">Write</h3>
+                    <p class="step-desc">The student crafts their stories into a book. Edited, designed, printed. A real book with their name on the cover.</p>
+                </div>
+                <div class="work-step">
+                    <div class="step-number">04</div>
+                    <h3 class="step-title">Gift</h3>
+                    <p class="step-desc">We give the book to the narrator and their family, at no cost. Their voice, preserved for generations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="people" id="people">
+        <div class="container">
+            <div class="people-intro">
+                <p class="people-intro-line serif reveal">Every story needs someone willing to begin it.</p>
+            </div>
+
+            <!-- James Ingram -->
+            <div class="person reveal">
+                <div class="person-header">
+                    <div class="person-photo">
+                        <img src="james.jpg" alt="James Ingram">
+                    </div>
+                    <div>
+                        <h3 class="person-name serif">James Ingram</h3>
+                        <p class="person-role">Founder & Executive Director</p>
+                    </div>
+                </div>
+                <div class="person-bio">
+                    <p>Years ago, I heard about something Professor Mike McQuade was doing at Emory University. He was pairing his English literature students with people living with Alzheimer's to capture their life stories. These weren't clinical interviews. They were relationships. Real books, with the person's name on the cover, given to families who get to keep those memories.</p>
+                    <p>It touched something in me. I'd spent 25 years blending human science and data science, building companies like Splashlight, TelmarHelixa, and The LiiV Group, trying to understand people and what makes them buy. Across those companies I'd worked with a lot of young people. We'd always try to help them develop as whole beings.</p>
+                    <p>When McQuade explained the intention behind his work, it clicked. His students were graduating with what he called a broader view of the human condition before entering the workforce. I saw the value immediately.</p>
+                    <p>Anyone I talk to about this knows the importance of the wisdom we gain throughout life, the tragedy that it gets lost, and how valuable it can be to young people. By 2050, over 150 million people will be living with dementia. Each one carries a lifetime of knowledge about how to love, how to endure, how to survive loss. Most of it will vanish unshared.</p>
+                    <p>I founded MyLifeStory to make sure it doesn't. For the families, and for future generations.</p>
+                </div>
+            </div>
+
+            <div class="person-divider"></div>
+
+            <!-- Professor Mike McQuade -->
+            <div class="person reveal">
+                <div class="person-header">
+                    <div class="person-photo">
+                        <img src="mcquade.jpg" alt="Professor Mike McQuade">
+                    </div>
+                    <div>
+                        <h3 class="person-name serif">Professor Mike McQuade</h3>
+                        <p class="person-role">Academic Advisor</p>
+                    </div>
+                </div>
+                <div class="person-bio">
+                    <p>For years, Professor Mike McQuade at Emory University trained English literature students to draw out the life stories of people with Alzheimer's through relationship. One student, one elder, meeting weekly over months, long enough for the oldest, deepest memories to surface.</p>
+                    <p>The stories his students captured were given to families who thought those memories were already gone.</p>
+                    <p>He did this first and foremost for the students, because he believed it changes how they approach the world when they graduate. Thousands of young people entering the workforce with a more empathetic understanding of the human condition.</p>
+                    <p>Unfortunately, since his retirement, this work has discontinued. MyLifeStory is built on what he proved and exists to make sure it continues.</p>
+                    <p>He advises MyLifeStory on programme design and academic partnerships.</p>
+                </div>
+            </div>
+
+            <div class="person-divider"></div>
+
+            <!-- Rebecca Nelson -->
+            <div class="person reveal">
+                <div class="person-header">
+                    <div class="person-photo">
+                        <img src="rebecca.jpg" alt="Rebecca Nelson">
+                    </div>
+                    <div>
+                        <h3 class="person-name serif">Rebecca Nelson</h3>
+                        <p class="person-role">Brand & Communications</p>
+                    </div>
+                </div>
+                <div class="person-bio">
+                    <p>I came to MyLifeStory because the concept of young people sitting with elders, engaging with their wisdom and life experience, writing it down before the window closes, I could see the value of that immediately. For the elder. For the student. For the family who receives the story back.</p>
+                    <p>I'm a brand strategist and the founder of Lumelabs. I work with founders across technology and social impact to find language that is true to who they are. My work draws on storytelling, narrative psychology, and philosophy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="vision">
+        <div class="container">
+            <blockquote class="vision-quote serif reveal">
+                When someone asks about a family member lost to Alzheimer's, the answer shouldn't be silence. It should be a story. One a young writer helped preserve, one a family gets to keep, one that reminds us all that a life lived is never ordinary.
+            </blockquote>
+        </div>
+    </section>
+
+    <section class="invitation">
+        <div class="container">
+            <h2 class="invitation-title serif">We're building this now.</h2>
+            <p class="invitation-text">
+                We believe something simple: that the wisdom of those who've lived long lives shouldn't disappear. And that young people hungry to learn the craft of storytelling deserve teachers whose lessons come from a lifetime of living.
+                <br><br>
+                Our pilot program is forming. We're seeking founding partners who believe a life story is worth the effort to preserve it.
+            </p>
+            <a href="mailto:james@mylifestory.org" class="invitation-cta">Start a Conversation</a>
+        </div>
+    </section>
+
+    <footer>
+        <p class="footer-tagline">Every story is a bridge.</p>
+        <p class="footer-info">
+            MyLifeStory.org &middot; A 501(c)(3) nonprofit<br>
+            <a href="mailto:james@mylifestory.org">james@mylifestory.org</a>
+        </p>
+    </footer>
+
+    <script>
+        // Scroll reveal
+        const revealElements = document.querySelectorAll('.reveal, .truth-statement, .work-step, .person');
+
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+
+                if (rect.top < windowHeight * 0.85) {
+                    el.classList.add('visible');
+                }
+            });
+        };
+
+        // Stagger work steps
+        const workSteps = document.querySelectorAll('.work-step');
+        workSteps.forEach((step, index) => {
+            step.style.transitionDelay = `${index * 0.15}s`;
+        });
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+    </script>
+</body>
+</html>
